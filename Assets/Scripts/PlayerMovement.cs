@@ -24,13 +24,13 @@ public class PlayerMovement : PausableInputHandler
         }
 
         float xInput = Input.GetAxis("Horizontal");
-        myRigidbody2D.velocity = new Vector2(xInput * movementSpeed, myRigidbody2D.velocity.y); // left/right movement
+        myRigidbody2D.linearVelocity = new Vector2(xInput * movementSpeed, myRigidbody2D.linearVelocity.y); // left/right movement
     }
 
     // POLYMORPHISM
     protected override void HandlePauseInInput()
     {
-        myRigidbody2D.velocity = new Vector2(0, myRigidbody2D.velocity.y); // reset input on Horizontal axis to zero
+        myRigidbody2D.linearVelocity = new Vector2(0, myRigidbody2D.linearVelocity.y); // reset input on Horizontal axis to zero
     }
 
     // ABSTRACTION
